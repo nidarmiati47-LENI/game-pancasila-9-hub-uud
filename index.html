@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game PPKn Kelas 9: Hubungan Pancasila & UUD 1945</title>
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --bg: #f0f9ff;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --success: #16a34a;
+            --error: #dc2626;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .game-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 680px;
+            padding: 32px;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .progress-container {
+            margin-bottom: 20px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 10px;
+            background-color: #e2e8f0;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background-color: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .option-btn {
+            background-color: #ffffff;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-size: 0.95rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            line-height: 1.4;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background-color: #f0f9ff;
+        }
+
+        .option-btn.correct {
+            background-color: #dcfce7 !important;
+            border-color: var(--success) !important;
+            color: #14532d !important;
+            font-weight: 600;
+        }
+
+        .option-btn.wrong {
+            background-color: #fee2e2 !important;
+            border-color: var(--error) !important;
+            color: #7f1d1d !important;
+        }
+
+        .btn-action {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-action:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .result-screen {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background-color: #f0f9ff;
+            border: 6px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto;
+        }
+
+        .score-num {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .summary-details {
+            display: flex;
+            justify-content: space-around;
+            margin: 24px 0;
+            padding: 16px;
+            background-color: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .summary-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .summary-item .val {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .summary-item .lbl {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .hide {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-card">
+    <!-- Start Screen -->
+    <div id="start-screen">
+        <div class="header">
+            <h1>Kuis PPKn Kelas 9 SMP</h1>
+            <p>Materi: Hubungan Pancasila dan UUD NRI Tahun 1945</p>
+        </div>
+        <div style="margin: 30px 0; font-size: 0.95rem; color: #334155; line-height: 1.6;">
+            <p>Selamat datang! Kuis ini terdiri dari <strong>30 soal pilihan ganda</strong> untuk menguji pemahamanmu mengenai hubungan formal, material, dan substansial antara Pancasila dan UUD 1945.</p>
+        </div>
+        <button class="btn-action" onclick="startGame()">Mulai Kuis</button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen" class="hide">
+        <div class="progress-container">
+            <div class="progress-info">
+                <span id="question-tracker">Soal 1 dari 30</span>
+                <span id="score-tracker">Skor: 0</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress-bar"></div>
+            </div>
+        </div>
+
+        <div class="question-box" id="question-text">
+            <!-- Text Soal -->
+        </div>
+
+        <div class="options-list" id="options-container">
+            <!-- Pilihan Jawaban -->
+        </div>
+    </div>
+
+    <!-- End Screen -->
+    <div id="end-screen" class="hide">
+        <div class="header">
+            <h1>Hasil Kuis Anda</h1>
+            <p>Evaluasi Materi Hubungan Pancasila & UUD 1945</p>
+        </div>
+
+        <div class="result-screen">
+            <div class="score-circle">
+                <span class="score-num" id="final-score">0</span>
+                <span class="score-label">Nilai</span>
+            </div>
+
+            <div class="summary-details">
+                <div class="summary-item">
+                    <span class="val" style="color: var(--success);" id="correct-count">0</span>
+                    <span class="lbl">Benar</span>
+                </div>
+                <div class="summary-item">
+                    <span class="val" style="color: var(--error);" id="wrong-count">0</span>
+                    <span class="lbl">Salah</span>
+                </div>
+                <div class="summary-item">
+                    <span class="val" style="color: var(--primary);" id="accuracy-val">0%</span>
+                    <span class="lbl">Akurasi</span>
+                </div>
+            </div>
+
+            <p id="score-message" style="margin-bottom: 24px; color: #475569; font-weight: 500;"></p>
+            <button class="btn-action" onclick="startGame()">Ulangi Kuis</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "1. Pancasila berkedudukan sebagai Pokok Kaidah Negara yang Fundamental (Staatsfundamentalnorm) yang tertuang dalam...",
+            options: ["Pembukaan UUD 1945 Alinea IV", "Batang Tubuh UUD 1945", "Penjelasan UUD 1945", "Ketetapan MPR No. I/MPR/2000"],
+            answer: 0
+        },
+        {
+            q: "2. Hubungan antara Pancasila dan Pembukaan UUD 1945 secara umum dikategorikan menjadi hubungan...",
+            options: ["Langsung dan Tidak Langsung", "Formal dan Material", "Primer dan Sekunder", "Sosiologis dan Historis"],
+            answer: 1
+        },
+        {
+            q: "3. Rumusan sila-sila Pancasila secara sah dan benar sebagai dasar negara Indonesia tercantum pada...",
+            options: ["Alinea Pertama Pembukaan UUD 1945", "Alinea Kedua Pembukaan UUD 1945", "Alinea Ketiga Pembukaan UUD 1945", "Alinea Keempat Pembukaan UUD 1945"],
+            answer: 3
+        },
+        {
+            q: "4. Mengapa Pembukaan UUD 1945 tidak dapat diubah oleh siapapun, termasuk oleh DPR atau MPR hasil pemilu?",
+            options: ["Karena memuat pasal-pasal tentang hak asasi manusia", "Karena mengubah Pembukaan sama halnya dengan membubarkan NKRI", "Karena rumitnya prosedur amandemen UUD 1945", "Karena Pembukaan UUD 1945 dibuat oleh penjajah"],
+            answer: 1
+        },
+        {
+            q: "5. Kedudukan Pancasila terhadap UUD NRI Tahun 1945 adalah sebagai...",
+            options: ["Hukum tertulis yang sejajar", "Aturan pelaksana dari UUD 1945", "Sumber dari segala sumber hukum negara", "Aturan tambahan bagi UUD 1945"],
+            answer: 2
+        },
+        {
+            q: "6. Penjabaran nilai-nilai dasar Pancasila ke dalam norma-norma hukum tertulis yang mengikat tercermin dalam...",
+            options: ["Pasal-pasal UUD NRI Tahun 1945", "Pidato-pidato Presiden", "Dokumen Sejarah BPUPKI", "Dekrit Presiden 5 Juli 1959"],
+            answer: 0
+        },
+        {
+            q: "7. Hubungan material antara Pancasila dan UUD 1945 mengandung arti bahwa...",
+            options: ["UUD 1945 lahir terlebih dahulu dari Pancasila", "Pancasila merupakan sumber materi atau isi bagi pembentukan UUD 1945", "UUD 1945 memberi kekuatan hukum formal bagi Pancasila", "Pancasila dapat diubah melalui mekanisme UUD 1945"],
+            answer: 1
+        },
+        {
+            q: "8. Hubungan formal antara Pancasila dan UUD 1945 menunjukkan bahwa...",
+            options: ["Pancasila mengutip nilai-nilai dari UUD 1945", "Pancasila memiliki kekuatan hukum mengikat karena tercantum dalam Pembukaan UUD 1945", "Pancasila hanya berlaku jika disetujui dalam pasal UUD 1945", "UUD 1945 kedudukannya lebih tinggi dibanding Pancasila"],
+            answer: 1
+        },
+        {
+            q: "9. Sila pertama 'Ketuhanan Yang Maha Esa' dijabarkan lebih lanjut dalam UUD 1945 pada pasal...",
+            options: ["Pasal 27", "Pasal 29", "Pasal 30", "Pasal 33"],
+            answer: 1
+        },
+        {
+            q: "10. Sila kedua 'Kemanusiaan yang Adil dan Beradab' dalam UUD 1945 khususnya diatur dalam pasal-pasal tentang...",
+            options: ["Perekonomian Nasional", "Bentuk Negara dan Kedaulatan", "Hak Asasi Manusia (Pasal 28A - 28J)", "Sistem Pertahanan Negara"],
+            answer: 2
+        },
+        {
+            q: "11. Sila ketiga 'Persatuan Indonesia' tercermin dalam UUD 1945 Pasal 1 Ayat (1) yang menegaskan bahwa Indonesia adalah negara...",
+            options: ["Serikat yang berbentuk Republik", "Kesatuan yang berbentuk Republik", "Monarki yang demokratis", "Federasi yang berbentuk Kesatuan"],
+            answer: 1
+        },
+        {
+            q: "12. Prinsip kedaulatan rakyat yang sesuai dengan Sila keempat Pancasila diatur dalam UUD 1945 Pasal 1 Ayat (2) yang berbunyi...",
+            options: ["Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar", "Negara Indonesia adalah negara hukum", "Kedaulatan berada di tangan MPR sepenuhnya", "Presiden memegang kekuasaan pemerintahan menurut UUD"],
+            answer: 0
+        },
+        {
+            q: "13. Sila kelima 'Keadilan Sosial bagi Seluruh Rakyat Indonesia' diwujudkan dalam UUD 1945 Pasal 33 yang mengatur tentang...",
+            options: ["Pendidikan dan Kebudayaan", "Perekonomian Nasional dan Kesejahteraan Sosial", "Pertahanan dan Keamanan Negara", "Pemerintahan Daerah"],
+            answer: 1
+        },
+        {
+            q: "14. Kedudukan UUD NRI Tahun 1945 dalam sistem hukum nasional Indonesia adalah sebagai...",
+            options: ["Hukum dasar tertulis tertinggi", "Dasar negara satu-satunya", "Pengganti norma Pancasila", "Pedoman tak tertulis"],
+            answer: 0
+        },
+        {
+            q: "15. Berdasarkan Tata Urutan Peraturan Perundang-undangan (UU No. 12 Thn 2011), posisi UUD 1945 berada di...",
+            options: ["Tingkat kedua di bawah Pancasila", "Tingkat tertinggi dalam hirarki peraturan tertulis", "Tingkat yang sama dengan Tap MPR", "Tingkat di bawah Undang-Undang"],
+            answer: 1
+        },
+        {
+            q: "16. Sifat UUD 1945 yang dapat dikembangkan dan disesuaikan dengan perkembangan zaman tanpa mengubah nilai Pancasila disebut...",
+            options: ["Kaku (Rigid)", "Supel / Luwes (Flexible)", "Tertutup", "Absolut"],
+            answer: 1
+        },
+        {
+            q: "17. Pembukaan UUD 1945 memuat cita-cita hukum (Rechtsidee) bangsa Indonesia yang bersumber dari...",
+            options: ["Hukum Kolonial Belanda", "Pancasila", "Hukum Internasional", "Piagam PBB"],
+            answer: 1
+        },
+        {
+            q: "18. Seluruh peraturan perundang-undangan di bawah UUD 1945 tidak boleh bertentangan dengan UUD 1945 dan Pancasila karena...",
+            options: ["UUD 1945 dan Pancasila adalah konstitusi negara lain", "Adanya asas hierarki hukum di mana hukum rendah tidak boleh menentang hukum tinggi", "Diperintahkan oleh negara asing", "Pancasila dibuat oleh lembaga legislatif modern"],
+            answer: 1
+        },
+        {
+            q: "19. Lembaga negara yang berwenang menguji Undang-Undang terhadap UUD NRI Tahun 1945 adalah...",
+            options: ["Mahkamah Agung", "Mahkamah Konstitusi", "Dewan Perwakilan Rakyat", "Komisi Yudisial"],
+            answer: 1
+        },
+        {
+            q: "20. Pokok pikiran pertama Pembukaan UUD 1945 (Negara melindungi segenap bangsa Indonesia...) merupakan penjabaran Sila ke-...",
+            options: ["Satu", "Dua", "Tiga", "Empat"],
+            answer: 2
+        },
+        {
+            q: "21. Pokok pikiran kedua Pembukaan UUD 1945 (Negara hendak mewujudkan keadilan sosial...) merupakan penjabaran Sila ke-...",
+            options: ["Dua", "Tiga", "Empat", "Lima"],
+            answer: 3
+        },
+        {
+            q: "22. Pokok pikiran ketiga Pembukaan UUD 1945 (Negara yang berkedaulatan rakyat...) merupakan penjabaran Sila ke-...",
+            options: ["Dua", "Tiga", "Empat", "Lima"],
+            answer: 2
+        },
+        {
+            q: "23. Pokok pikiran keempat Pembukaan UUD 1945 (Negara berdasarkan Ketuhanan Yang Maha Esa...) merupakan penjabaran Sila ke-...",
+            options: ["Satu dan Dua", "Dua dan Tiga", "Tiga dan Empat", "Empat dan Lima"],
+            answer: 0
+        },
+        {
+            q: "24. Jaminan kebebasan beragama yang diatur dalam Pasal 29 Ayat (2) UUD 1945 merupakan bukti bahwasanya UUD 1945 bersumber pada Pancasila Sila...",
+            options: ["Pertama", "Kedua", "Ketiga", "Keempat"],
+            answer: 0
+        },
+        {
+            q: "25. Hak setiap warga negara untuk mendapatkan pendidikan yang diatur dalam Pasal 31 UUD 1945 merupakan wujud pelaksanaan Pancasila untuk...",
+            options: ["Menciptakan persaingan bebas", "Mencerdaskan kehidupan bangsa dan keadilan sosial", "Mengurangi peran pemerintah", "Menguntungkan pihak swasta"],
+            answer: 1
+        },
+        {
+            q: "26. Sistem ekonomi Indonesia yang berdasarkan asas kekeluargaan (Pasal 33 UUD 1945) menolak sistem liberalisme karena bertentangan dengan Sila Pancasila ke-...",
+            options: ["Satu", "Tiga", "Empat", "Lima"],
+            answer: 3
+        },
+        {
+            q: "27. Sikap terbaik warga negara dalam mempertahankan hubungan Pancasila dan UUD 1945 adalah...",
+            options: ["Menghafal pasal UUD tanpa melaksanakannya", "Menerapkan nilai Pancasila dan mematuhi norma UUD 1945 dalam kehidupan", "Mengubah isi Pembukaan UUD 1945 sesuai selera", "Mengabaikan hukum dasar demi kepentingan pribadi"],
+            answer: 1
+        },
+        {
+            q: "28. Apabila suatu Undang-Undang terbukti bertentangan dengan UUD 1945 dan nilai Pancasila, maka undang-undang tersebut...",
+            options: ["Tetap berlaku sampai 10 tahun", "Dibatalkan dan tidak memiliki kekuatan hukum mengikat", "Diubah oleh Presiden sendiri", "Disimpan di perpustakaan nasional"],
+            answer: 1
+        },
+        {
+            q: "29. Hubungan Pancasila dan UUD 1945 menegaskan bahwa Pancasila adalah cita hukum (Rechtsidee), sedangkan UUD 1945 adalah...",
+            options: ["Hukum dasar tertulis", "Aturan kebiasaan", "Konvensi internasional", "Ideologi alternatif"],
+            answer: 0
+        },
+        {
+            q: "30. Penegakan hukum di Indonesia harus mencerminkan kepastian, keadilan, dan kemanfaatan yang semuanya berakar pada nilai...",
+            options: ["Hukum Asing", "Pancasila dan UUD 1945", "Peraturan Daerah", "Pendapat Tokoh Masyarakat"],
+            answer: 1
+        }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+    let correctAnswers = 0;
+    let canSelect = true;
+
+    const startScreen = document.getElementById('start-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const endScreen = document.getElementById('end-screen');
+    const questionText = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const questionTracker = document.getElementById('question-tracker');
+    const scoreTracker = document.getElementById('score-tracker');
+    const progressBar = document.getElementById('progress-bar');
+    const finalScore = document.getElementById('final-score');
+    const correctCount = document.getElementById('correct-count');
+    const wrongCount = document.getElementById('wrong-count');
+    const accuracyVal = document.getElementById('accuracy-val');
+    const scoreMessage = document.getElementById('score-message');
+
+    function startGame() {
+        currentIndex = 0;
+        score = 0;
+        correctAnswers = 0;
+        canSelect = true;
+
+        startScreen.classList.add('hide');
+        endScreen.classList.add('hide');
+        quizScreen.classList.remove('hide');
+
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        canSelect = true;
+        const currentQ = questions[currentIndex];
+
+        questionTracker.innerText = `Soal ${currentIndex + 1} dari ${questions.length}`;
+        scoreTracker.innerText = `Skor: ${score}`;
+        progressBar.style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+
+        questionText.innerText = currentQ.q;
+        optionsContainer.innerHTML = '';
+
+        const labels = ['A', 'B', 'C', 'D'];
+        currentQ.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.classList.add('option-btn');
+            btn.innerHTML = `<span style="font-weight: 700; color: var(--primary);">${labels[idx]}.</span> <span>${opt}</span>`;
+            btn.onclick = () => handleAnswer(idx, btn);
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    function handleAnswer(selectedIndex, selectedBtn) {
+        if (!canSelect) return;
+        canSelect = false;
+
+        const currentQ = questions[currentIndex];
+        const allBtns = optionsContainer.getElementsByClassName('option-btn');
+
+        if (selectedIndex === currentQ.answer) {
+            selectedBtn.classList.add('correct');
+            correctAnswers++;
+            score += Math.round(100 / questions.length); // ~3.33 pts/question to reach ~100
+        } else {
+            selectedBtn.classList.add('wrong');
+            allBtns[currentQ.answer].classList.add('correct');
+        }
+
+        setTimeout(() => {
+            currentIndex++;
+            if (currentIndex < questions.length) {
+                loadQuestion();
+            } else {
+                finishGame();
+            }
+        }, 1200);
+    }
+
+    function finishGame() {
+        quizScreen.classList.add('hide');
+        endScreen.classList.remove('hide');
+
+        const totalQuestions = questions.length;
+        const finalScoreVal = Math.min(100, Math.round((correctAnswers / totalQuestions) * 100));
+        const wrongAnswers = totalQuestions - correctAnswers;
+        const accuracy = Math.round((correctAnswers / totalQuestions) * 100);
+
+        finalScore.innerText = finalScoreVal;
+        correctCount.innerText = correctAnswers;
+        wrongCount.innerText = wrongAnswers;
+        accuracyVal.innerText = `${accuracy}%`;
+
+        if (finalScoreVal === 100) {
+            scoreMessage.innerText = "Luar biasa! Kamu menguasai materi Hubungan Pancasila & UUD 1945 dengan sempurna!";
+        } else if (finalScoreVal >= 80) {
+            scoreMessage.innerText = "Sangat Baik! Pemahamanmu terhadap Pancasila dan Konstitusi sudah amat matang.";
+        } else if (finalScoreVal >= 60) {
+            scoreMessage.innerText = "Cukup Baik. Pelajari kembali pasal-pasal dan hubungan formal/materialnya ya!";
+        } else {
+            scoreMessage.innerText = "Perlu banyak latihan. Baca kembali bab PPKn tentang Pancasila dan UUD 1945!";
+        }
+    }
+</script>
+
+</body>
+</html>
